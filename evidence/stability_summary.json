@@ -1,0 +1,71 @@
+{
+  "cases": {
+    "tiff_basic": {
+      "checks_identical": true,
+      "reports_identical": true,
+      "artifact_hash_identical": true,
+      "checks_count": 17,
+      "all_pass": true,
+      "status": "success"
+    },
+    "pdf_vector": {
+      "checks_identical": true,
+      "reports_identical": true,
+      "artifact_hash_identical": false,
+      "checks_count": 23,
+      "all_pass": true,
+      "status": "success"
+    },
+    "eps_vector": {
+      "checks_identical": true,
+      "reports_identical": true,
+      "artifact_hash_identical": false,
+      "checks_count": 20,
+      "all_pass": true,
+      "status": "success"
+    },
+    "pdf_camera": {
+      "checks_identical": true,
+      "reports_identical": true,
+      "artifact_hash_identical": false,
+      "checks_count": 25,
+      "all_pass": true,
+      "status": "success"
+    },
+    "b_pdf_multipanel": {
+      "checks_identical": true,
+      "reports_identical": true,
+      "artifact_hash_identical": false,
+      "checks_count": 22,
+      "all_pass": true,
+      "status": "success"
+    },
+    "b_tiff_gray_zip": {
+      "checks_identical": true,
+      "reports_identical": true,
+      "artifact_hash_identical": true,
+      "checks_count": 17,
+      "all_pass": true,
+      "status": "success"
+    },
+    "b_eps_colorbar": {
+      "checks_identical": true,
+      "reports_identical": true,
+      "artifact_hash_identical": false,
+      "checks_count": 25,
+      "all_pass": true,
+      "status": "success"
+    },
+    "b_pdf_crowded_longlabel": {
+      "checks_identical": true,
+      "reports_identical": true,
+      "artifact_hash_identical": false,
+      "checks_count": 24,
+      "all_pass": true,
+      "status": "success"
+    }
+  },
+  "all_checks_identical": true,
+  "all_reports_identical": true,
+  "all_tiff_bytes_identical": true
+}

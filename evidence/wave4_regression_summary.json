@@ -1,0 +1,295 @@
+{
+  "script_sha256": "f367465b35a1a766ddb77754d1e03c1a872ac1cc8da9afeb3eadc49be9a61581",
+  "skill_sha256": "3b38c2a96a3547b19a31290cecd35081869aa9c4940ae9a4835f1f23005730c9",
+  "submission_sha256": "96f9f5e79b7edd2843493aa03030285e4ce611bd49801ddb7e349bc03c415cfa",
+  "s06_dirs_before": 0,
+  "core": [
+    {
+      "case": "core_tiff_basic",
+      "exit_code": 0,
+      "duration_s": 3.7611,
+      "all_pass": true,
+      "result_status": "success",
+      "audit_overall_pass": true,
+      "tech": "10/10",
+      "required": "18/18",
+      "issue_count": 0,
+      "output_contract": {
+        "figure": "path of exported artwork",
+        "preflight": "path of preflight.json"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "case": "core_pdf_vector",
+      "exit_code": 0,
+      "duration_s": 3.5753,
+      "all_pass": true,
+      "result_status": "success",
+      "audit_overall_pass": true,
+      "tech": "17/17",
+      "required": "25/25",
+      "issue_count": 0,
+      "output_contract": {
+        "pdf": "path to exported PDF",
+        "preflight": "preflight.json"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "case": "core_eps_vector",
+      "exit_code": 0,
+      "duration_s": 4.1061,
+      "all_pass": true,
+      "result_status": "success",
+      "audit_overall_pass": true,
+      "tech": "7/7",
+      "required": "15/15",
+      "issue_count": 0,
+      "output_contract": {
+        "eps": "path to exported EPS",
+        "preflight": "preflight.json"
+      },
+      "stderr_tail": "The PostScript backend does not support transparency; partially transparent artists will be rendered opaque."
+    },
+    {
+      "case": "core_pdf_camera",
+      "exit_code": 0,
+      "duration_s": 3.678,
+      "all_pass": true,
+      "result_status": "success",
+      "audit_overall_pass": true,
+      "tech": "20/20",
+      "required": "28/28",
+      "issue_count": 0,
+      "output_contract": {
+        "preflight": "preflight.json",
+        "figure": "exported figure path"
+      },
+      "stderr_tail": "Clipping input data to the valid range for imshow with RGB data ([0..1] for floats or [0..255] for integers). Got range [-0.09999737..0.98]."
+    },
+    {
+      "case": "combo_pdf_hard",
+      "exit_code": 0,
+      "duration_s": 3.9016,
+      "all_pass": true,
+      "result_status": "success",
+      "audit_overall_pass": true,
+      "tech": "17/17",
+      "required": "25/25",
+      "issue_count": 0,
+      "output_contract": {
+        "figure_path": "exported figure path",
+        "preflight_report": "preflight report path",
+        "status": "final status"
+      },
+      "stderr_tail": ""
+    }
+  ],
+  "b": [
+    {
+      "case": "b_pdf_multipanel",
+      "run_exit": 0,
+      "audit_exit": 0,
+      "all_pass": true,
+      "tech": "16/16",
+      "required": "24/24",
+      "issue_count": 0,
+      "duration_s": 4.4441
+    },
+    {
+      "case": "b_tiff_gray_zip",
+      "run_exit": 0,
+      "audit_exit": 0,
+      "all_pass": true,
+      "tech": "10/10",
+      "required": "18/18",
+      "issue_count": 0,
+      "duration_s": 4.127
+    },
+    {
+      "case": "b_eps_colorbar",
+      "run_exit": 0,
+      "audit_exit": 0,
+      "all_pass": true,
+      "tech": "7/7",
+      "required": "15/15",
+      "issue_count": 0,
+      "duration_s": 5.111
+    },
+    {
+      "case": "b_pdf_crowded_longlabel",
+      "run_exit": 0,
+      "audit_exit": 0,
+      "all_pass": true,
+      "tech": "17/17",
+      "required": "25/25",
+      "issue_count": 0,
+      "duration_s": 3.8863
+    }
+  ],
+  "c_redteam": {
+    "runner_exit": 0,
+    "audit_exit": 0,
+    "total": 17,
+    "ok": 17,
+    "tracebacks": 0,
+    "audit_pass": true,
+    "issues": [],
+    "summary_sha256": "3d2cd7f93a6d7c8f12f761989c237b7ff8f2364126de0603383d1c4f5ddf63ec",
+    "same_hash_as_prior_run1": false,
+    "runner_stdout_tail": "xpected=2 traceback=False reports=False all_pass=None failures=['argparse_required_arguments']\nrt_missing_script: ok=True exit=2 expected=2 traceback=False reports=True all_pass=False failures=['completed_inspection']\nrt_export_script_crash: ok=True exit=2 expected=2 traceback=False reports=True all_pass=False failures=['completed_inspection']\nrt_export_nonfigure: ok=True exit=2 expected=2 traceback=False reports=True all_pass=False failures=['completed_inspection']\nSUMMARY 17 / 17 tracebacks= 0"
+  },
+  "stability": {
+    "exit_code": 0,
+    "all_checks_identical": true,
+    "all_reports_identical": true,
+    "all_tiff_bytes_identical": true,
+    "all_cases_all_pass": true,
+    "cases": {
+      "tiff_basic": {
+        "all_pass": true,
+        "checks_identical": true,
+        "reports_identical": true,
+        "checks_count": 17
+      },
+      "pdf_vector": {
+        "all_pass": true,
+        "checks_identical": true,
+        "reports_identical": true,
+        "checks_count": 23
+      },
+      "eps_vector": {
+        "all_pass": true,
+        "checks_identical": true,
+        "reports_identical": true,
+        "checks_count": 20
+      },
+      "pdf_camera": {
+        "all_pass": true,
+        "checks_identical": true,
+        "reports_identical": true,
+        "checks_count": 25
+      },
+      "b_pdf_multipanel": {
+        "all_pass": true,
+        "checks_identical": true,
+        "reports_identical": true,
+        "checks_count": 22
+      },
+      "b_tiff_gray_zip": {
+        "all_pass": true,
+        "checks_identical": true,
+        "reports_identical": true,
+        "checks_count": 17
+      },
+      "b_eps_colorbar": {
+        "all_pass": true,
+        "checks_identical": true,
+        "reports_identical": true,
+        "checks_count": 25
+      },
+      "b_pdf_crowded_longlabel": {
+        "all_pass": true,
+        "checks_identical": true,
+        "reports_identical": true,
+        "checks_count": 24
+      }
+    }
+  },
+  "clean_space_documented_command": {
+    "workspace": "C:\\Users\\艾泽菲\\Desktop\\AI Coding\\波尔2\\challenge-aa714625\\lab\\wave4\\clean dir with spaces",
+    "python_resolved": "C:\\Users\\艾泽菲\\Desktop\\AI Coding\\波尔2\\challenge-aa714625\\.venv\\Scripts\\python.EXE",
+    "note_resolution": "bare 'python' resolved via PATH (shutil.which) then executed by absolute path to avoid Windows CreateProcess parent-exe search quirk",
+    "dependency_check": {
+      "command": [
+        "C:\\Users\\艾泽菲\\Desktop\\AI Coding\\波尔2\\challenge-aa714625\\.venv\\Scripts\\python.EXE",
+        "-c",
+        "import matplotlib, numpy, PIL, fitz"
+      ],
+      "cwd": "C:\\Users\\艾泽菲\\Desktop\\AI Coding\\波尔2\\challenge-aa714625\\lab\\wave4\\clean dir with spaces\\skill dir",
+      "exit_code": 0,
+      "duration_s": 1.5381,
+      "stdout": "",
+      "stderr": "C:\\Users\\艾泽菲\\Desktop\\AI Coding\\波尔2\\challenge-aa714625\\.venv\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn("
+    },
+    "command": [
+      "python",
+      "export_artwork.py",
+      "../input case/requirements.json",
+      "../input case/make_figure.py",
+      "../output dir"
+    ],
+    "run": {
+      "command": [
+        "C:\\Users\\艾泽菲\\Desktop\\AI Coding\\波尔2\\challenge-aa714625\\.venv\\Scripts\\python.EXE",
+        "export_artwork.py",
+        "../input case/requirements.json",
+        "../input case/make_figure.py",
+        "../output dir"
+      ],
+      "cwd": "C:\\Users\\艾泽菲\\Desktop\\AI Coding\\波尔2\\challenge-aa714625\\lab\\wave4\\clean dir with spaces\\skill dir",
+      "exit_code": 0,
+      "duration_s": 3.9643,
+      "stdout": "{\"status\": \"success\", \"all_pass\": true, \"artwork\": \"crowded long-label figure.pdf\", \"preflight\": \"preflight.json\", \"result\": \"result.json\", \"failures\": []}",
+      "stderr": ""
+    },
+    "artwork_exists": true,
+    "artwork_name": "crowded long-label figure.pdf",
+    "all_pass": true,
+    "result_status": "success",
+    "output_contract": {
+      "figure_path": "exported figure path",
+      "preflight_report": "preflight report path",
+      "status": "final status"
+    },
+    "expected_output_contract": {
+      "figure_path": "exported figure path",
+      "preflight_report": "preflight report path",
+      "status": "final status"
+    },
+    "nocontract_run": {
+      "exit_code": 0,
+      "output_contract": {},
+      "status": "success"
+    },
+    "audit": {
+      "tech_total": 17,
+      "tech_passed": 17,
+      "tech_pass_rate": 1.0,
+      "all_required_passed": true,
+      "required_total": 25,
+      "required_passed": 25,
+      "overall_pass": true,
+      "issue_count": 0,
+      "all_pass_claim": true,
+      "result_status": "success"
+    },
+    "inspect_only": {
+      "command": [
+        "python",
+        "export_artwork.py",
+        "../input case/requirements.json",
+        "../input case/make_figure.py",
+        "../inspect dir",
+        "--inspect-only",
+        "../output dir/crowded long-label figure.pdf"
+      ],
+      "exit_code": 0,
+      "preflight_exists": true,
+      "result_exists": true,
+      "all_pass": true,
+      "stderr_tail": ""
+    }
+  },
+  "s06_dirs_after": 0,
+  "s06_added": 0,
+  "gate": {
+    "core_ok": true,
+    "b_ok": true,
+    "c_ok": true,
+    "stability_ok": true,
+    "clean_space_ok": true,
+    "all_ok": true
+  }
+}

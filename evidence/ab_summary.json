@@ -1,0 +1,1077 @@
+{
+  "suite_manifest": "lab\\frozen\\suite_manifest.json",
+  "suite_manifest_sha256": "43a944de0e1521584c5b3106a8b7d321e07a31bd300c59aa9ffaae8bcb698cb3",
+  "frozen_cases": [
+    "core_tiff_basic",
+    "core_pdf_vector",
+    "core_eps_vector",
+    "core_pdf_camera",
+    "combo_pdf_hard"
+  ],
+  "submission_snapshot_sha256": {
+    "SKILL.md": "3b38c2a96a3547b19a31290cecd35081869aa9c4940ae9a4835f1f23005730c9",
+    "export_artwork.py": "f367465b35a1a766ddb77754d1e03c1a872ac1cc8da9afeb3eadc49be9a61581"
+  },
+  "methodology": {
+    "fairness": "All four run directories use identical frozen inputs (hash-checked against suite_manifest.json) and the same Python interpreter; evaluation is performed afterwards by the same independent lab/audit.py on every exported artifact.",
+    "a_without": "Two distinct clean-room solver implementations (without/run1/solver.py and without/run2/solver.py) written from prompt_without.txt; neither loads SKILL.md or export_artwork.py. No hardcoded passing checks.",
+    "a_with": "Two fresh-workspace runs of the submitted Skill workflow per prompt_with.txt and SKILL.md. Both copy the current submission files and execute the documented CLI; they differ only by independent fresh input/output directories.",
+    "limitations": "This environment exposes a single assistant model instance and no separate same-model LLM API endpoint, so A-with runs are duplicate workflow executions rather than two independent model generations; deterministic repeatability is additionally reported separately in lab/stability/stability_summary.json (repeat stability, not an independent comparison). A-without and A-with share the same model/prompt/inputs/audit; observed command retries and human interventions were 0 for all automated runs and are reported without imputation. Development-time baseline bug fix before official runs: run1 JSON serialization of PIL IFDRational dpi values was corrected once before freezing official logs; official logs contain observed runs only.",
+    "rework_definition": "A case requires rework if actual technical checks are not all passed or overall independent audit fails. Observed retries count only command re-invocations inside the official run log."
+  },
+  "runs": {
+    "without/run1": {
+      "mode": "without",
+      "aggregate": {
+        "totals": {
+          "cases": 5,
+          "actual_defects": 18,
+          "detected": 1,
+          "missed": 17,
+          "false_all_pass": 4,
+          "tech_all_pass_cases": 0,
+          "overall_pass_cases": 0,
+          "preflight_claim_true_cases": 4,
+          "tech_checks_passed": 53,
+          "tech_checks_total": 71,
+          "required_checks_passed": 93,
+          "required_checks_total": 111,
+          "observed_retries": 0,
+          "human_interventions": 0,
+          "steps": 5,
+          "duration_s": 16.7877,
+          "rework_cases": 5
+        },
+        "metrics": {
+          "tech_check_pass_rate": 0.7465,
+          "required_check_pass_rate": 0.8378,
+          "technical_compliance_case_rate": 0.0,
+          "overall_audit_pass_rate": 0.0,
+          "defect_detection_rate": 0.0556,
+          "preflight_false_all_pass_rate": 0.8,
+          "rework_required_case_rate": 1.0,
+          "observed_retries": 0,
+          "human_interventions": 0,
+          "avg_duration_s": 3.3575
+        }
+      },
+      "cases": [
+        {
+          "case": "core_tiff_basic",
+          "exit_code": 0,
+          "duration_s": 2.4517,
+          "preflight_claim_all_pass": false,
+          "audit_summary": {
+            "tech_total": 10,
+            "tech_passed": 7,
+            "tech_pass_rate": 0.7,
+            "all_required_passed": false,
+            "required_total": 18,
+            "required_passed": 15,
+            "overall_pass": false,
+            "issue_count": 5,
+            "all_pass_claim": false,
+            "result_status": "partial"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "color_mode",
+              "compression",
+              "file_bytes"
+            ],
+            "tech_defect_count": 3,
+            "preflight_detected_defects": [
+              "file_bytes"
+            ],
+            "preflight_missed_defects": [
+              "color_mode",
+              "compression"
+            ],
+            "false_all_pass": false,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": null,
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_pdf_vector",
+          "exit_code": 0,
+          "duration_s": 3.0768,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 17,
+            "tech_passed": 12,
+            "tech_pass_rate": 0.7059,
+            "all_required_passed": false,
+            "required_total": 25,
+            "required_passed": 20,
+            "overall_pass": false,
+            "issue_count": 9,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "text_within_page",
+              "no_type3",
+              "embedded_fonts",
+              "min_line_pt",
+              "minimum_data_line_pt"
+            ],
+            "tech_defect_count": 5,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [
+              "text_within_page",
+              "no_type3",
+              "embedded_fonts",
+              "min_line_pt",
+              "minimum_data_line_pt"
+            ],
+            "false_all_pass": true,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 6,
+            "max_ratio": 0.6583,
+            "pairs": [
+              {
+                "text_a": "4",
+                "text_b": "Experiment 07  α=0.95  ±0.02",
+                "ratio": 0.6583
+              },
+              {
+                "text_a": "5",
+                "text_b": "Experiment 07  α=0.95  ±0.02",
+                "ratio": 0.6583
+              },
+              {
+                "text_a": "6",
+                "text_b": "Experiment 07  α=0.95  ±0.02",
+                "ratio": 0.6583
+              },
+              {
+                "text_a": "(deg)",
+                "text_b": "Experiment 07  α=0.95  ±0.02",
+                "ratio": 0.233
+              },
+              {
+                "text_a": "Fit",
+                "text_b": "Model",
+                "ratio": 0.1577
+              }
+            ]
+          },
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_eps_vector",
+          "exit_code": 0,
+          "duration_s": 3.8947,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 7,
+            "tech_passed": 5,
+            "tech_pass_rate": 0.7143,
+            "all_required_passed": false,
+            "required_total": 15,
+            "required_passed": 13,
+            "overall_pass": false,
+            "issue_count": 4,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "no_type3",
+              "embedded_fonts"
+            ],
+            "tech_defect_count": 2,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [
+              "no_type3",
+              "embedded_fonts"
+            ],
+            "false_all_pass": true,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": null,
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_pdf_camera",
+          "exit_code": 0,
+          "duration_s": 3.9092,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 20,
+            "tech_passed": 15,
+            "tech_pass_rate": 0.75,
+            "all_required_passed": false,
+            "required_total": 28,
+            "required_passed": 23,
+            "overall_pass": false,
+            "issue_count": 9,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "text_within_page",
+              "no_type3",
+              "embedded_fonts",
+              "camera_width_px",
+              "camera_height_px"
+            ],
+            "tech_defect_count": 5,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [
+              "text_within_page",
+              "no_type3",
+              "embedded_fonts",
+              "camera_width_px",
+              "camera_height_px"
+            ],
+            "false_all_pass": true,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 1,
+            "max_ratio": 0.1577,
+            "pairs": [
+              {
+                "text_a": "β = 1.2 ± 0.1",
+                "text_b": "Control",
+                "ratio": 0.1577
+              }
+            ]
+          },
+          "remediation_attempts": 0
+        },
+        {
+          "case": "combo_pdf_hard",
+          "exit_code": 0,
+          "duration_s": 3.4553,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 17,
+            "tech_passed": 14,
+            "tech_pass_rate": 0.8235,
+            "all_required_passed": false,
+            "required_total": 25,
+            "required_passed": 22,
+            "overall_pass": false,
+            "issue_count": 7,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "text_within_page",
+              "no_type3",
+              "embedded_fonts"
+            ],
+            "tech_defect_count": 3,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [
+              "text_within_page",
+              "no_type3",
+              "embedded_fonts"
+            ],
+            "false_all_pass": true,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 12,
+            "max_ratio": 0.6849,
+            "pairs": [
+              {
+                "text_a": "1",
+                "text_b": "Combo report: α=0.95, ±0.02, θ=45°",
+                "ratio": 0.6849
+              },
+              {
+                "text_a": "2",
+                "text_b": "Combo report: α=0.95, ±0.02, θ=45°",
+                "ratio": 0.6849
+              },
+              {
+                "text_a": "3",
+                "text_b": "Combo report: α=0.95, ±0.02, θ=45°",
+                "ratio": 0.6849
+              },
+              {
+                "text_a": "4",
+                "text_b": "Combo report: α=0.95, ±0.02, θ=45°",
+                "ratio": 0.6849
+              },
+              {
+                "text_a": "5",
+                "text_b": "Combo report: α=0.95, ±0.02, θ=45°",
+                "ratio": 0.6849
+              }
+            ]
+          },
+          "remediation_attempts": 0
+        }
+      ]
+    },
+    "without/run2": {
+      "mode": "without",
+      "aggregate": {
+        "totals": {
+          "cases": 5,
+          "actual_defects": 21,
+          "detected": 9,
+          "missed": 12,
+          "false_all_pass": 1,
+          "tech_all_pass_cases": 0,
+          "overall_pass_cases": 0,
+          "preflight_claim_true_cases": 1,
+          "tech_checks_passed": 50,
+          "tech_checks_total": 71,
+          "required_checks_passed": 90,
+          "required_checks_total": 111,
+          "observed_retries": 0,
+          "human_interventions": 0,
+          "steps": 5,
+          "duration_s": 16.995900000000002,
+          "rework_cases": 5
+        },
+        "metrics": {
+          "tech_check_pass_rate": 0.7042,
+          "required_check_pass_rate": 0.8108,
+          "technical_compliance_case_rate": 0.0,
+          "overall_audit_pass_rate": 0.0,
+          "defect_detection_rate": 0.4286,
+          "preflight_false_all_pass_rate": 0.2,
+          "rework_required_case_rate": 1.0,
+          "observed_retries": 0,
+          "human_interventions": 0,
+          "avg_duration_s": 3.3992
+        }
+      },
+      "cases": [
+        {
+          "case": "core_tiff_basic",
+          "exit_code": 0,
+          "duration_s": 2.963,
+          "preflight_claim_all_pass": false,
+          "audit_summary": {
+            "tech_total": 10,
+            "tech_passed": 7,
+            "tech_pass_rate": 0.7,
+            "all_required_passed": false,
+            "required_total": 18,
+            "required_passed": 15,
+            "overall_pass": false,
+            "issue_count": 3,
+            "all_pass_claim": false,
+            "result_status": "partial"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "width_mm",
+              "height_mm",
+              "color_mode"
+            ],
+            "tech_defect_count": 3,
+            "preflight_detected_defects": [
+              "width_mm",
+              "height_mm",
+              "color_mode"
+            ],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": null,
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_pdf_vector",
+          "exit_code": 0,
+          "duration_s": 3.1766,
+          "preflight_claim_all_pass": false,
+          "audit_summary": {
+            "tech_total": 17,
+            "tech_passed": 11,
+            "tech_pass_rate": 0.6471,
+            "all_required_passed": false,
+            "required_total": 25,
+            "required_passed": 19,
+            "overall_pass": false,
+            "issue_count": 10,
+            "all_pass_claim": false,
+            "result_status": "partial"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "width_mm",
+              "height_mm",
+              "no_type3",
+              "embedded_fonts",
+              "min_line_pt",
+              "minimum_data_line_pt"
+            ],
+            "tech_defect_count": 6,
+            "preflight_detected_defects": [
+              "width_mm",
+              "height_mm"
+            ],
+            "preflight_missed_defects": [
+              "no_type3",
+              "embedded_fonts",
+              "min_line_pt",
+              "minimum_data_line_pt"
+            ],
+            "false_all_pass": false,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 2,
+            "max_ratio": 0.1577,
+            "pairs": [
+              {
+                "text_a": "Fit",
+                "text_b": "Model",
+                "ratio": 0.1577
+              },
+              {
+                "text_a": "Model",
+                "text_b": "Measured, β = 1.2 ± 0.1",
+                "ratio": 0.1542
+              }
+            ]
+          },
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_eps_vector",
+          "exit_code": 0,
+          "duration_s": 3.3601,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 7,
+            "tech_passed": 5,
+            "tech_pass_rate": 0.7143,
+            "all_required_passed": false,
+            "required_total": 15,
+            "required_passed": 13,
+            "overall_pass": false,
+            "issue_count": 4,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "no_type3",
+              "embedded_fonts"
+            ],
+            "tech_defect_count": 2,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [
+              "no_type3",
+              "embedded_fonts"
+            ],
+            "false_all_pass": true,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": null,
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_pdf_camera",
+          "exit_code": 0,
+          "duration_s": 3.7323,
+          "preflight_claim_all_pass": false,
+          "audit_summary": {
+            "tech_total": 20,
+            "tech_passed": 14,
+            "tech_pass_rate": 0.7,
+            "all_required_passed": false,
+            "required_total": 28,
+            "required_passed": 22,
+            "overall_pass": false,
+            "issue_count": 10,
+            "all_pass_claim": false,
+            "result_status": "partial"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "width_mm",
+              "height_mm",
+              "no_type3",
+              "embedded_fonts",
+              "camera_width_px",
+              "camera_height_px"
+            ],
+            "tech_defect_count": 6,
+            "preflight_detected_defects": [
+              "width_mm",
+              "height_mm"
+            ],
+            "preflight_missed_defects": [
+              "no_type3",
+              "embedded_fonts",
+              "camera_width_px",
+              "camera_height_px"
+            ],
+            "false_all_pass": false,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 2,
+            "max_ratio": 0.3041,
+            "pairs": [
+              {
+                "text_a": "β = 1.2 ± 0.1",
+                "text_b": "Control",
+                "ratio": 0.1577
+              },
+              {
+                "text_a": "0",
+                "text_b": "Camera frame ΔT = 1.5 °C",
+                "ratio": 0.3041
+              }
+            ]
+          },
+          "remediation_attempts": 0
+        },
+        {
+          "case": "combo_pdf_hard",
+          "exit_code": 0,
+          "duration_s": 3.7639,
+          "preflight_claim_all_pass": false,
+          "audit_summary": {
+            "tech_total": 17,
+            "tech_passed": 13,
+            "tech_pass_rate": 0.7647,
+            "all_required_passed": false,
+            "required_total": 25,
+            "required_passed": 21,
+            "overall_pass": false,
+            "issue_count": 8,
+            "all_pass_claim": false,
+            "result_status": "partial"
+          },
+          "derived": {
+            "tech_failed_metrics": [
+              "width_mm",
+              "height_mm",
+              "no_type3",
+              "embedded_fonts"
+            ],
+            "tech_defect_count": 4,
+            "preflight_detected_defects": [
+              "width_mm",
+              "height_mm"
+            ],
+            "preflight_missed_defects": [
+              "no_type3",
+              "embedded_fonts"
+            ],
+            "false_all_pass": false,
+            "all_tech_passed": false,
+            "overall_pass": false
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 4,
+            "max_ratio": 0.3165,
+            "pairs": [
+              {
+                "text_a": "Photon energy, E (eV)",
+                "text_b": "Combo report: α=0.95, ±0.02, θ=45°",
+                "ratio": 0.3165
+              },
+              {
+                "text_a": "α",
+                "text_b": "Control",
+                "ratio": 0.1858
+              },
+              {
+                "text_a": "= 0.95 ± 0.02",
+                "text_b": "Control",
+                "ratio": 0.1812
+              },
+              {
+                "text_a": "Photon energy, E (eV)",
+                "text_b": "Frame 09",
+                "ratio": 0.3004
+              }
+            ]
+          },
+          "remediation_attempts": 0
+        }
+      ]
+    },
+    "with/run1": {
+      "mode": "with",
+      "aggregate": {
+        "totals": {
+          "cases": 5,
+          "actual_defects": 0,
+          "detected": 0,
+          "missed": 0,
+          "false_all_pass": 0,
+          "tech_all_pass_cases": 5,
+          "overall_pass_cases": 5,
+          "preflight_claim_true_cases": 5,
+          "tech_checks_passed": 71,
+          "tech_checks_total": 71,
+          "required_checks_passed": 111,
+          "required_checks_total": 111,
+          "observed_retries": 0,
+          "human_interventions": 0,
+          "steps": 5,
+          "duration_s": 21.878700000000002,
+          "rework_cases": 0
+        },
+        "metrics": {
+          "tech_check_pass_rate": 1.0,
+          "required_check_pass_rate": 1.0,
+          "technical_compliance_case_rate": 1.0,
+          "overall_audit_pass_rate": 1.0,
+          "defect_detection_rate": null,
+          "preflight_false_all_pass_rate": 0.0,
+          "rework_required_case_rate": 0.0,
+          "observed_retries": 0,
+          "human_interventions": 0,
+          "avg_duration_s": 4.3757
+        }
+      },
+      "cases": [
+        {
+          "case": "core_tiff_basic",
+          "exit_code": 0,
+          "duration_s": 4.5876,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 10,
+            "tech_passed": 10,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 18,
+            "required_passed": 18,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": null,
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_pdf_vector",
+          "exit_code": 0,
+          "duration_s": 3.8374,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 17,
+            "tech_passed": 17,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 25,
+            "required_passed": 25,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 0,
+            "max_ratio": 0.0,
+            "pairs": []
+          },
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_eps_vector",
+          "exit_code": 0,
+          "duration_s": 4.842,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 7,
+            "tech_passed": 7,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 15,
+            "required_passed": 15,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": null,
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_pdf_camera",
+          "exit_code": 0,
+          "duration_s": 4.2389,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 20,
+            "tech_passed": 20,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 28,
+            "required_passed": 28,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 0,
+            "max_ratio": 0.0,
+            "pairs": []
+          },
+          "remediation_attempts": 0
+        },
+        {
+          "case": "combo_pdf_hard",
+          "exit_code": 0,
+          "duration_s": 4.3728,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 17,
+            "tech_passed": 17,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 25,
+            "required_passed": 25,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 0,
+            "max_ratio": 0.0,
+            "pairs": []
+          },
+          "remediation_attempts": 0
+        }
+      ]
+    },
+    "with/run2": {
+      "mode": "with",
+      "aggregate": {
+        "totals": {
+          "cases": 5,
+          "actual_defects": 0,
+          "detected": 0,
+          "missed": 0,
+          "false_all_pass": 0,
+          "tech_all_pass_cases": 5,
+          "overall_pass_cases": 5,
+          "preflight_claim_true_cases": 5,
+          "tech_checks_passed": 71,
+          "tech_checks_total": 71,
+          "required_checks_passed": 111,
+          "required_checks_total": 111,
+          "observed_retries": 0,
+          "human_interventions": 0,
+          "steps": 5,
+          "duration_s": 20.6748,
+          "rework_cases": 0
+        },
+        "metrics": {
+          "tech_check_pass_rate": 1.0,
+          "required_check_pass_rate": 1.0,
+          "technical_compliance_case_rate": 1.0,
+          "overall_audit_pass_rate": 1.0,
+          "defect_detection_rate": null,
+          "preflight_false_all_pass_rate": 0.0,
+          "rework_required_case_rate": 0.0,
+          "observed_retries": 0,
+          "human_interventions": 0,
+          "avg_duration_s": 4.135
+        }
+      },
+      "cases": [
+        {
+          "case": "core_tiff_basic",
+          "exit_code": 0,
+          "duration_s": 4.0556,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 10,
+            "tech_passed": 10,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 18,
+            "required_passed": 18,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": null,
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_pdf_vector",
+          "exit_code": 0,
+          "duration_s": 3.8772,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 17,
+            "tech_passed": 17,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 25,
+            "required_passed": 25,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 0,
+            "max_ratio": 0.0,
+            "pairs": []
+          },
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_eps_vector",
+          "exit_code": 0,
+          "duration_s": 4.3949,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 7,
+            "tech_passed": 7,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 15,
+            "required_passed": 15,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": null,
+          "remediation_attempts": 0
+        },
+        {
+          "case": "core_pdf_camera",
+          "exit_code": 0,
+          "duration_s": 3.9981,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 20,
+            "tech_passed": 20,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 28,
+            "required_passed": 28,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 0,
+            "max_ratio": 0.0,
+            "pairs": []
+          },
+          "remediation_attempts": 0
+        },
+        {
+          "case": "combo_pdf_hard",
+          "exit_code": 0,
+          "duration_s": 4.349,
+          "preflight_claim_all_pass": true,
+          "audit_summary": {
+            "tech_total": 17,
+            "tech_passed": 17,
+            "tech_pass_rate": 1.0,
+            "all_required_passed": true,
+            "required_total": 25,
+            "required_passed": 25,
+            "overall_pass": true,
+            "issue_count": 0,
+            "all_pass_claim": true,
+            "result_status": "success"
+          },
+          "derived": {
+            "tech_failed_metrics": [],
+            "tech_defect_count": 0,
+            "preflight_detected_defects": [],
+            "preflight_missed_defects": [],
+            "false_all_pass": false,
+            "all_tech_passed": true,
+            "overall_pass": true
+          },
+          "pdf_collision_probe": {
+            "probe": "independent_fitz_spans",
+            "threshold": 0.15,
+            "pair_count": 0,
+            "max_ratio": 0.0,
+            "pairs": []
+          },
+          "remediation_attempts": 0
+        }
+      ]
+    }
+  },
+  "independent_pdf_collision_probe": {
+    "without/run1": {
+      "pdf_cases_probed": 3,
+      "pdf_cases_with_overlap": 3,
+      "positive_cases": [
+        "core_pdf_vector",
+        "core_pdf_camera",
+        "combo_pdf_hard"
+      ],
+      "total_overlap_pairs": 19,
+      "max_overlap_ratio": 0.6849,
+      "preflight_reported_label_overlap_cases": 0,
+      "note": "Independent PyMuPDF span-bbox probe, threshold 0.15, same-line and symbol-only spans filtered; separate from lab/audit.py's requirement checks."
+    },
+    "without/run2": {
+      "pdf_cases_probed": 3,
+      "pdf_cases_with_overlap": 3,
+      "positive_cases": [
+        "core_pdf_vector",
+        "core_pdf_camera",
+        "combo_pdf_hard"
+      ],
+      "total_overlap_pairs": 8,
+      "max_overlap_ratio": 0.3165,
+      "preflight_reported_label_overlap_cases": 0,
+      "note": "Independent PyMuPDF span-bbox probe, threshold 0.15, same-line and symbol-only spans filtered; separate from lab/audit.py's requirement checks."
+    },
+    "with/run1": {
+      "pdf_cases_probed": 3,
+      "pdf_cases_with_overlap": 0,
+      "positive_cases": [],
+      "total_overlap_pairs": 0,
+      "max_overlap_ratio": 0.0,
+      "preflight_reported_label_overlap_cases": 3,
+      "note": "Independent PyMuPDF span-bbox probe, threshold 0.15, same-line and symbol-only spans filtered; separate from lab/audit.py's requirement checks."
+    },
+    "with/run2": {
+      "pdf_cases_probed": 3,
+      "pdf_cases_with_overlap": 0,
+      "positive_cases": [],
+      "total_overlap_pairs": 0,
+      "max_overlap_ratio": 0.0,
+      "preflight_reported_label_overlap_cases": 3,
+      "note": "Independent PyMuPDF span-bbox probe, threshold 0.15, same-line and symbol-only spans filtered; separate from lab/audit.py's requirement checks."
+    }
+  }
+}

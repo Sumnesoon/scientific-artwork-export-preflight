@@ -1,0 +1,42 @@
+[
+  {
+    "case": "b_pdf_multipanel",
+    "run_exit": 0,
+    "audit_exit": 0,
+    "all_pass": true,
+    "tech": "16/16",
+    "required": "24/24",
+    "issue_count": 0,
+    "duration_s": 4.4441
+  },
+  {
+    "case": "b_tiff_gray_zip",
+    "run_exit": 0,
+    "audit_exit": 0,
+    "all_pass": true,
+    "tech": "10/10",
+    "required": "18/18",
+    "issue_count": 0,
+    "duration_s": 4.127
+  },
+  {
+    "case": "b_eps_colorbar",
+    "run_exit": 0,
+    "audit_exit": 0,
+    "all_pass": true,
+    "tech": "7/7",
+    "required": "15/15",
+    "issue_count": 0,
+    "duration_s": 5.111
+  },
+  {
+    "case": "b_pdf_crowded_longlabel",
+    "run_exit": 0,
+    "audit_exit": 0,
+    "all_pass": true,
+    "tech": "17/17",
+    "required": "25/25",
+    "issue_count": 0,
+    "duration_s": 3.8863
+  }
+]
